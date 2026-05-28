@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Simulador de Máquina de Turing</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="machine-panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Máquina de Turing</p>
+            <h1>Simulador paso a paso</h1>
+          </div>
+          <button id="loadExample" class="secondary-button" type="button">Cargar ejemplo</button>
+        </div>
+
+        <form id="machineForm" class="machine-form">
+          <div class="form-grid">
+            <label>
+              Estado inicial
+              <input id="initialState" type="text" value="q0" autocomplete="off">
+            </label>
+
+            <label>
+              Estados finales
+              <input id="acceptStates" type="text" value="qf" placeholder="qf,q3" autocomplete="off">
+            </label>
+
+            <label>
+              Símbolo blanco
+              <input id="blankSymbol" type="text" value="□" maxlength="2" autocomplete="off">
+            </label>
+
+            <label>
+              Cadena a evaluar
+              <input id="inputString" type="text" value="yaya" autocomplete="off">
+            </label>
+
+            <label>
+              Límite máximo de pasos
+              <input id="maxSteps" type="number" min="1" value="100">
+            </label>
+          </div>
+
+          <section class="transition-editor full-width">
+            <div class="section-title-row">
+              <label for="transitionTableBody">Tabla de transiciones</label>
+              <div class="mini-actions">
+                <button id="addTransitionRow" class="secondary-button" type="button">Agregar fila</button>
+                <button id="clearTransitionRows" class="ghost-button" type="button">Limpiar tabla</button>
+              </div>
+            </div>
+
+            <div class="transition-table-wrap">
+              <table class="transition-table">
+                <thead>
+                  <tr>
+                    <th>Estado actual</th>
+                    <th>Símbolo leído</th>
+                    <th>Nuevo estado</th>
+                    <th>Símbolo escrito</th>
+                    <th>Movimiento</th>
+                    <th>Acción</th>
+                  </tr>
+                </thead>
+                <tbody id="transitionTableBody"></tbody>
+              </table>
+            </div>
+
+            <details class="raw-transition-details">
+              <summary>Ver reglas como texto</summary>
+              <textarea id="transitionTable" spellcheck="false" readonly></textarea>
+            </details>
+          </section>
+
+          <div class="actions">
+            <button type="submit">Ejecutar simulación</button>
+            <button id="stepButton" class="secondary-button" type="button">Siguiente paso</button>
+            <button id="resetButton" class="ghost-button" type="button">Reiniciar</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="output-panel" aria-live="polite">
+        <div class="result-strip" id="resultStrip">
+          <span id="resultText">Listo para simular</span>
+          <strong id="resultBadge">Sin ejecutar</strong>
+        </div>
+
+        <div class="tape-view" id="tapeView"></div>
+
+        <div class="summary-grid">
+          <div>
+            <span>Cadena original</span>
+            <strong id="summaryInput">yaya</strong>
+          </div>
+          <div>
+            <span>Estado actual</span>
+            <strong id="summaryState">q0</strong>
+          </div>
+          <div>
+            <span>Posición del cabezal</span>
+            <strong id="summaryHead">0</strong>
+          </div>
+          <div>
+            <span>Pasos</span>
+            <strong id="summarySteps">0</strong>
+          </div>
+          <div>
+            <span>Estados finales detectados</span>
+            <strong id="summaryAcceptStates">qf</strong>
+          </div>
+        </div>
+
+        <div class="steps-section">
+          <h2>Pasos de la simulación</h2>
+          <ol id="stepsList" class="steps-list"></ol>
+        </div>
+
+        <div class="explanation-section">
+          <h2>Explicación del resultado</h2>
+          <p id="explanationText">Ejecuta la simulación para ver por qué la cadena se acepta o se rechaza.</p>
+        </div>
+      </section>
+    </main>
+
+    <section class="code-guide">
+      <h2>Cómo funciona la lógica</h2>
+      <div class="guide-grid">
+        <article>
+          <h3>Cinta</h3>
+          <p>La cadena se convierte en un arreglo. Si el cabezal sale por la derecha o por la izquierda, se agrega automáticamente el símbolo blanco.</p>
+        </article>
+        <article>
+          <h3>Transiciones</h3>
+          <p>La tabla se guarda en un mapa usando la llave <code>estado|símbolo</code>. Así se busca rápido la regla δ(estado, símbolo).</p>
+        </article>
+        <article>
+          <h3>Cabezal</h3>
+          <p>El movimiento <code>R</code> suma una posición, <code>L</code> resta una posición y <code>S</code> o <code>N</code> dejan el cabezal donde está.</p>
+        </article>
+        <article>
+          <h3>Resultado</h3>
+          <p>La máquina acepta si se detiene al final de la cadena estando en un estado final. Si se detiene antes o en otro estado, rechaza.</p>
+        </article>
+      </div>
+    </section>
+
+    <script src="script.js"></script>
+  </body>
+</html>
