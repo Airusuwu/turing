@@ -76,11 +76,6 @@
             </details>
           </section>
 
-          <div class="actions">
-            <button type="submit">Ejecutar simulación</button>
-            <button id="stepButton" class="secondary-button" type="button">Siguiente paso</button>
-            <button id="resetButton" class="ghost-button" type="button">Reiniciar</button>
-          </div>
         </form>
       </section>
 
@@ -88,6 +83,12 @@
         <div class="result-strip" id="resultStrip">
           <span id="resultText">Listo para simular</span>
           <strong id="resultBadge">Sin ejecutar</strong>
+        </div>
+
+        <div class="actions simulation-actions">
+          <button form="machineForm" type="submit">Ejecutar simulación</button>
+          <button id="stepButton" class="secondary-button" type="button">Siguiente paso</button>
+          <button id="resetButton" class="ghost-button" type="button">Reiniciar</button>
         </div>
 
         <div class="tape-view" id="tapeView"></div>
@@ -126,28 +127,6 @@
         </div>
       </section>
     </main>
-
-    <section class="code-guide">
-      <h2>Cómo funciona la lógica</h2>
-      <div class="guide-grid">
-        <article>
-          <h3>Cinta</h3>
-          <p>La cadena se convierte en un arreglo. Si el cabezal sale por la derecha o por la izquierda, se agrega automáticamente el símbolo blanco.</p>
-        </article>
-        <article>
-          <h3>Transiciones</h3>
-          <p>La tabla se guarda en un mapa usando la llave <code>estado|símbolo</code>. Así se busca rápido la regla δ(estado, símbolo).</p>
-        </article>
-        <article>
-          <h3>Cabezal</h3>
-          <p>El movimiento <code>R</code> suma una posición, <code>L</code> resta una posición y <code>S</code> o <code>N</code> dejan el cabezal donde está.</p>
-        </article>
-        <article>
-          <h3>Resultado</h3>
-          <p>La máquina acepta si se detiene al final de la cadena estando en un estado final. Si se detiene antes o en otro estado, rechaza.</p>
-        </article>
-      </div>
-    </section>
 
     <script src="script.js"></script>
   </body>
