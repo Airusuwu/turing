@@ -161,7 +161,7 @@ select:focus {
   gap: 12px;
   border: 1px solid var(--line);
   border-radius: 10px;
-  padding: 14px;
+  padding: 12px;
   background: linear-gradient(180deg, #ffffff 0%, #f8fbfb 100%);
 }
 
@@ -198,14 +198,15 @@ select:focus {
 
 .transition-table {
   width: 100%;
-  min-width: 760px;
+  min-width: 620px;
+  table-layout: fixed;
   border-collapse: collapse;
 }
 
 .transition-table th,
 .transition-table td {
   border-bottom: 1px solid var(--line);
-  padding: 10px;
+  padding: 8px;
   text-align: left;
   vertical-align: middle;
 }
@@ -213,8 +214,37 @@ select:focus {
 .transition-table th {
   color: var(--muted);
   background: #edf4f5;
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 800;
+  letter-spacing: 0;
+  line-height: 1.15;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.transition-table th:nth-child(1),
+.transition-table td:nth-child(1),
+.transition-table th:nth-child(3),
+.transition-table td:nth-child(3) {
+  width: 21%;
+}
+
+.transition-table th:nth-child(2),
+.transition-table td:nth-child(2),
+.transition-table th:nth-child(4),
+.transition-table td:nth-child(4) {
+  width: 14%;
+}
+
+.transition-table th:nth-child(5),
+.transition-table td:nth-child(5) {
+  width: 20%;
+}
+
+.transition-table th:nth-child(6),
+.transition-table td:nth-child(6) {
+  width: 10%;
+  text-align: center;
 }
 
 .transition-table tbody tr:hover {
@@ -227,9 +257,9 @@ select:focus {
 
 .transition-table input,
 .transition-table select {
-  min-height: 38px;
-  padding: 7px 9px;
-  font-size: 0.9rem;
+  min-height: 36px;
+  padding: 6px 8px;
+  font-size: 0.88rem;
   background: #ffffff;
 }
 
@@ -239,12 +269,13 @@ select:focus {
 }
 
 .row-delete-button {
-  width: 38px;
-  min-height: 38px;
+  width: 34px;
+  min-height: 34px;
   padding: 0;
   border: 1px solid #f0d1d2;
   background: #fff4f4;
   color: var(--danger);
+  box-shadow: none;
 }
 
 .row-delete-button:hover {
@@ -523,5 +554,18 @@ code {
 
   .mini-actions button {
     width: 100%;
+  }
+
+  .transition-editor {
+    padding: 10px;
+  }
+
+  .transition-table {
+    min-width: 560px;
+  }
+
+  .transition-table th,
+  .transition-table td {
+    padding: 7px;
   }
 }
